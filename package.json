@@ -13,7 +13,7 @@
   "dependencies": {
     "@clerk/nextjs": "^6",
     "jose": "^5",
-    "next": "^15",
+    "next": "^15.5.31",
     "pg": "^8.22.0",
     "react": "^19",
     "react-dom": "^19"
@@ -27,5 +27,12 @@
     "oxlint": "^1.87.0",
     "typescript": "^5",
     "vitest": "^3.2.7"
+  },
+  "overrides": {
+    "js-cookie": "^3.0.8",
+    "postcss": "^8.5.35",
+    "sharp": "^0.35.6",
+    "cross-spawn": "^7.1.2",
+    "vite": "^7.3.8"
   }
 }
