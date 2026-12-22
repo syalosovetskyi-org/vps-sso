@@ -15,10 +15,10 @@ PGPORT_APP="5433"
 
 # --- bootstrap MESH_TOKEN from BWS (same pattern as mint-machine-token.sh) ----
 set -a; . ./.env 2>/dev/null || true; set +a
-BWS_ENV="${BWS_ENV_FILE:-/root/.hermes/bitwarden-sm.env}"
+BWS_ENV="${BWS_ENV_FILE:-/etc/bws/bitwarden-sm.env}"
 BWS_PROJECT="${BWS_PROJECT:-8de999c8-5765-4de5-92a5-b45e001d0955}"
 if [ -z "${MESH_TOKEN:-}" ] && [ -f "$BWS_ENV" ]; then
-  MESH_TOKEN="$(bash -c "set -a; . '$BWS_ENV'; set +a; /root/.hermes/bin/bws secret list '$BWS_PROJECT' -o json" 2>/dev/null \
+  MESH_TOKEN="$(bash -c "set -a; . '$BWS_ENV'; set +a; /opt/bws/bin/bws secret list '$BWS_PROJECT' -o json" 2>/dev/null \
     | python3 -c 'import sys,json;d=json.load(sys.stdin);print({s["key"]:s["value"] for s in d}.get("MESH_TOKEN",""))' 2>/dev/null || true)"
 fi
 MT="${MESH_TOKEN:?MESH_TOKEN unavailable (BWS/.env)}"

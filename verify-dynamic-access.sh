@@ -13,10 +13,10 @@ TTL=16
 EMAIL="dyntest@example.invalid"
 
 set -a; . ./.env 2>/dev/null || true; set +a
-BWS_ENV=/root/.hermes/bitwarden-sm.env
+BWS_ENV=/etc/bws/bitwarden-sm.env
 BWS_PROJECT=8de999c8-5765-4de5-92a5-b45e001d0955
 if [ -z "${MESH_TOKEN:-}" ]; then
-  MESH_TOKEN="$(bash -c "set -a; . '$BWS_ENV'; set +a; /root/.hermes/bin/bws secret list '$BWS_PROJECT' -o json" 2>/dev/null \
+  MESH_TOKEN="$(bash -c "set -a; . '$BWS_ENV'; set +a; /opt/bws/bin/bws secret list '$BWS_PROJECT' -o json" 2>/dev/null \
     | python3 -c 'import sys,json;d=json.load(sys.stdin);print({s["key"]:s["value"] for s in d}.get("MESH_TOKEN",""))')"
 fi
 MT="$MESH_TOKEN"
